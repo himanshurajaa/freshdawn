@@ -1,0 +1,329 @@
+{{ 'oj-news.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .oj-news-wrapper {
+    --bg-color: {{ section.settings.bg_color }};
+    --text-color: {{ section.settings.text_color }};
+    --accent-color: {{ section.settings.accent_color }};
+    --muted-color: {{ section.settings.muted_color }};
+    --sub-color: {{ section.settings.sub_color }};
+    --frame-color: {{ section.settings.frame_color }};
+    --border-color: {{ section.settings.border_color }};
+    --btn-bg: {{ section.settings.btn_bg }};
+    --btn-text: {{ section.settings.btn_text }};
+
+    --eye-size-d: {{ section.settings.eye_size_desktop }}px;
+    --eye-size-m: {{ section.settings.eye_size_mobile }}px;
+    --title-size-d: {{ section.settings.title_size_desktop }}px;
+    --title-size-m: {{ section.settings.title_size_mobile }}px;
+    --sub-size-d: {{ section.settings.sub_size_desktop }}px;
+    --sub-size-m: {{ section.settings.sub_size_mobile }}px;
+    --input-size-d: {{ section.settings.input_size_desktop }}px;
+    --input-size-m: {{ section.settings.input_size_mobile }}px;
+    --btn-size-d: {{ section.settings.btn_size_desktop }}px;
+    --btn-size-m: {{ section.settings.btn_size_mobile }}px;
+
+    --padding-top-d: {{ section.settings.padding_top_desktop }}px;
+    --padding-bottom-d: {{ section.settings.padding_bottom_desktop }}px;
+    --margin-top-d: {{ section.settings.margin_top_desktop }}px;
+    --margin-bottom-d: {{ section.settings.margin_bottom_desktop }}px;
+
+    --padding-top-m: {{ section.settings.padding_top_mobile }}px;
+    --padding-bottom-m: {{ section.settings.padding_bottom_mobile }}px;
+    --margin-top-m: {{ section.settings.margin_top_mobile }}px;
+    --margin-bottom-m: {{ section.settings.margin_bottom_mobile }}px;
+  }
+{%- endstyle -%}
+
+<section class="oj-news-wrapper">
+  
+  <!-- Outer decorative frame -->
+  <div class="oj-news-frame" aria-hidden="true"></div>
+
+  <div class="oj-news-content">
+    {%- if section.settings.eye_text != blank -%}
+      <p class="oj-news-eye">{{ section.settings.eye_text }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="oj-news-title">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    {%- if section.settings.subtext != blank -%}
+      <p class="oj-news-sub">{{ section.settings.subtext | newline_to_br }}</p>
+    {%- endif -%}
+
+    <!-- Shopify Native Newsletter Form -->
+    {% form 'customer', class: 'oj-news-form' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      
+      <div class="oj-news-row">
+        <input 
+          type="email" 
+          name="contact[email]" 
+          id="NewsletterEmail-{{ section.id }}" 
+          class="oj-news-input" 
+          value="{{ form.email }}" 
+          placeholder="{{ section.settings.placeholder_text }}" 
+          aria-label="{{ section.settings.placeholder_text }}" 
+          autocorrect="off" 
+          autocapitalize="off" 
+          required
+        >
+        <button type="submit" class="oj-news-btn">
+          {{ section.settings.btn_label }}
+        </button>
+      </div>
+
+      <!-- Form Status Messages -->
+      {%- if form.posted_successfully? -%}
+        <p class="oj-news-msg oj-news-success" tabindex="-1" autofocus>
+          {{ section.settings.success_message }}
+        </p>
+      {%- elsif form.errors -%}
+        <p class="oj-news-msg oj-news-error">
+          {{ form.errors.translated_fields['email'] | capitalize }} {{ form.errors.messages['email'] }}
+        </p>
+      {%- endif -%}
+
+    {% endform %}
+  </div>
+
+</section>
+
+{% schema %}
+{
+  "name": "OJ - Newsletter",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Text Content"
+    },
+    {
+      "type": "text",
+      "id": "eye_text",
+      "label": "Pre-heading (Eyebrow)",
+      "default": "The Inner Circle"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Main Heading",
+      "default": "Join <em>the Studio</em>",
+      "info": "Use <em> tags to italicize and highlight text."
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "New drops, artisan stories & studio notes.\nNo noise, ever."
+    },
+    {
+      "type": "header",
+      "content": "Form Settings"
+    },
+    {
+      "type": "text",
+      "id": "placeholder_text",
+      "label": "Input Placeholder",
+      "default": "your@email.com"
+    },
+    {
+      "type": "text",
+      "id": "btn_label",
+      "label": "Button Label",
+      "default": "Join"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success Message",
+      "default": "Thanks for subscribing!"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#68342b"
+    },
+    {
+      "type": "color",
+      "id": "frame_color",
+      "label": "Outer Frame Color",
+      "default": "rgba(255,255,255,0.25)"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Main Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color (Italics)",
+      "default": "#e8d5d1"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Eyebrow Text Color",
+      "default": "rgba(255,255,255,0.5)"
+    },
+    {
+      "type": "color",
+      "id": "sub_color",
+      "label": "Subtext Color",
+      "default": "rgba(255,255,255,0.55)"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Input Border & Placeholder Color",
+      "default": "rgba(255,255,255,0.4)"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg",
+      "label": "Button Background Color",
+      "default": "#faf6f4"
+    },
+    {
+      "type": "color",
+      "id": "btn_text",
+      "label": "Button Text Color",
+      "default": "#68342b"
+    },
+    {
+      "type": "header",
+      "content": "Typography - Desktop"
+    },
+    {
+      "type": "range",
+      "id": "eye_size_desktop",
+      "min": 8, "max": 16, "step": 0.5, "unit": "px",
+      "label": "Pre-heading Size", "default": 8.5
+    },
+    {
+      "type": "range",
+      "id": "title_size_desktop",
+      "min": 20, "max": 60, "step": 1, "unit": "px",
+      "label": "Title Size", "default": 30
+    },
+    {
+      "type": "range",
+      "id": "sub_size_desktop",
+      "min": 10, "max": 20, "step": 1, "unit": "px",
+      "label": "Subtext Size", "default": 11
+    },
+    {
+      "type": "range",
+      "id": "input_size_desktop",
+      "min": 8, "max": 18, "step": 1, "unit": "px",
+      "label": "Input Text Size", "default": 10
+    },
+    {
+      "type": "range",
+      "id": "btn_size_desktop",
+      "min": 8, "max": 16, "step": 0.5, "unit": "px",
+      "label": "Button Text Size", "default": 9
+    },
+    {
+      "type": "header",
+      "content": "Typography - Mobile"
+    },
+    {
+      "type": "range",
+      "id": "eye_size_mobile",
+      "min": 8, "max": 16, "step": 0.5, "unit": "px",
+      "label": "Pre-heading Size", "default": 8.5
+    },
+    {
+      "type": "range",
+      "id": "title_size_mobile",
+      "min": 20, "max": 50, "step": 1, "unit": "px",
+      "label": "Title Size", "default": 30
+    },
+    {
+      "type": "range",
+      "id": "sub_size_mobile",
+      "min": 10, "max": 18, "step": 1, "unit": "px",
+      "label": "Subtext Size", "default": 11
+    },
+    {
+      "type": "range",
+      "id": "input_size_mobile",
+      "min": 8, "max": 18, "step": 1, "unit": "px",
+      "label": "Input Text Size", "default": 10
+    },
+    {
+      "type": "range",
+      "id": "btn_size_mobile",
+      "min": 8, "max": 16, "step": 0.5, "unit": "px",
+      "label": "Button Text Size", "default": 9
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "margin_top_desktop",
+      "min": 0, "max": 100, "step": 2, "unit": "px",
+      "label": "Margin Top (Desktop)", "default": 34
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_desktop",
+      "min": 0, "max": 100, "step": 2, "unit": "px",
+      "label": "Margin Bottom (Desktop)", "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0, "max": 100, "step": 2, "unit": "px",
+      "label": "Padding Top (Desktop)", "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0, "max": 100, "step": 2, "unit": "px",
+      "label": "Padding Bottom (Desktop)", "default": 32
+    },
+    {
+      "type": "range",
+      "id": "margin_top_mobile",
+      "min": 0, "max": 100, "step": 2, "unit": "px",
+      "label": "Margin Top (Mobile)", "default": 34
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_mobile",
+      "min": 0, "max": 100, "step": 2, "unit": "px",
+      "label": "Margin Bottom (Mobile)", "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0, "max": 100, "step": 2, "unit": "px",
+      "label": "Padding Top (Mobile)", "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0, "max": 100, "step": 2, "unit": "px",
+      "label": "Padding Bottom (Mobile)", "default": 32
+    }
+  ],
+  "presets": [
+    {
+      "name": "OJ - Newsletter"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,41 @@
+/* =======================================
+   TRUST BAR STYLES
+   ======================================= */
+.oj-trust-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 14px 16px;
+  background: var(--bg-color, #4a2420);
+  flex-wrap: wrap; /* Prevents overflow if many items are added */
+  row-gap: 12px;
+}
+
+.oj-trust-item {
+  color: var(--text-color, #e8d5d1);
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.oj-trust-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--sep-color, rgba(255, 255, 255, 0.12));
+  display: block !important
+}
+
+/* Responsive adjustments for smaller screens */
+@media screen and (max-width: 480px) {
+  .oj-trust-wrapper {
+    padding: 12px 10px;
+    justify-content: space-between;
+  }
+  
+  .oj-trust-item {
+    font-size: 8px; /* Slightly scaled down to prevent squeezing */
+    letter-spacing: 0.1em;
+  }
+}

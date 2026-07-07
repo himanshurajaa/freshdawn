@@ -4,6 +4,44 @@
 {{ 'component-slider.css' | asset_url | stylesheet_tag }}
 {{ 'template-collection.css' | asset_url | stylesheet_tag }}
 
+{%- comment -%} October Jaipur: view-all in title row + mockup type sizes, slider chrome hidden {%- endcomment -%}
+{%- style -%}
+  #shopify-section-{{ section.id }} .slider-buttons { display: none; }
+  #shopify-section-{{ section.id }} .collection__title { align-items: baseline; }
+  #shopify-section-{{ section.id }} .collection__title .title { font-size: 2.6rem; letter-spacing: -0.01em; }
+  #shopify-section-{{ section.id }} .oj-view-all {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgb(var(--color-button));
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  #shopify-section-{{ section.id }} .collection__title.title-wrapper-with-link{
+    margin: auto;
+  }
+  #shopify-section-{{ section.id }} .oj-view-all__arrow { width: 1.1rem; height: 1.1rem; flex-shrink: 0; }
+   /* Flat cards — match mockup: kill desktop hover zoom + title underline */
+  #shopify-section-{{ section.id }} .card:hover .media--hover-effect > img,
+  #shopify-section-{{ section.id }} .card-wrapper:hover .media--hover-effect > img {
+    transform: none;
+  }
+  #shopify-section-{{ section.id }} .underline-links-hover:hover a {
+    text-decoration: none;
+  }
+
+  /* Desktop: scale section title + view-all up from the mobile mockup sizes */
+  @media screen and (min-width: 750px) {
+    #shopify-section-{{ section.id }} .collection__title .title { font-size: 3.6rem; }
+    #shopify-section-{{ section.id }} .oj-view-all { font-size: 1.1rem; }
+    #shopify-section-{{ section.id }} .oj-view-all__arrow { width: 1.3rem; height: 1.3rem; }
+  }
+{%- endstyle -%}
+
 {% if section.settings.image_shape == 'blob' %}
   {{ 'mask-blobs.css' | asset_url | stylesheet_tag }}
 {%- endif -%}
@@ -72,23 +110,35 @@
     id="collection-{{ section.id }}"
     data-id="{{ section.id }}"
   >
-    <div class="collection__title title-wrapper title-wrapper--no-top-margin page-width{% if show_mobile_slider %} title-wrapper--self-padded-tablet-down{% endif %}{% if show_desktop_slider %} collection__title--desktop-slider{% endif %}">
-      {%- if section.settings.title != blank -%}
-        <h2 class="title inline-richtext {{ section.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-          {{ section.settings.title }}
-        </h2>
-      {%- endif -%}
-      {%- if section.settings.description != blank
-        or section.settings.show_description
-        and section.settings.collection.description != empty
-      -%}
-        <div class="collection__description {{ section.settings.description_style }} rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-          {%- if section.settings.show_description -%}
-            {{ section.settings.collection.description }}
-          {%- else -%}
-            {{ section.settings.description -}}
-          {%- endif %}
-        </div>
+    <div class="collection__title page-width title-wrapper-with-link title-wrapper--no-top-margin {% if section.settings.full_width %} slider-component-full-width {% else %} page-width {% endif %} {% if show_mobile_slider %} title-wrapper--self-padded-tablet-down{% endif %}{% if show_desktop_slider %} collection__title--desktop-slider{% endif %}">
+      <div class="collection__title-text">
+        {%- if section.settings.title != blank -%}
+          <h2 class="title inline-richtext {{ section.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+            {{ section.settings.title }}
+          </h2>
+        {%- endif -%}
+        {%- if section.settings.description != blank
+          or section.settings.show_description
+          and section.settings.collection.description != empty
+        -%}
+          <div class="collection__description {{ section.settings.description_style }} rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+            {%- if section.settings.show_description -%}
+              {{ section.settings.collection.description }}
+            {%- else -%}
+              {{ section.settings.description -}}
+            {%- endif %}
+          </div>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.show_view_all and more_in_collection -%}
+        <a
+          href="{{ section.settings.collection.url }}"
+          class="oj-view-all"
+          aria-label="{{ 'sections.featured_collection.view_all_label' | t: collection_name: section.settings.collection.title | escape }}"
+        >
+          {{ 'sections.featured_collection.view_all' | t }}
+          <svg class="oj-view-all__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6l-6 6"/></svg>
+        </a>
       {%- endif -%}
     </div>
 
@@ -127,7 +177,8 @@
                   show_rating: section.settings.show_rating,
                   skip_styles: skip_card_product_styles,
                   section_id: section.id,
-                  quick_add: section.settings.quick_add
+                  quick_add: section.settings.quick_add,
+                  product_view_context: 'collection'
                 %}
               </li>
               {%- assign skip_card_product_styles = true -%}
@@ -197,17 +248,7 @@
       {%- endif -%}
     </slider-component>
 
-    {%- if section.settings.show_view_all and more_in_collection -%}
-      <div class="center collection__view-all{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-        <a
-          href="{{ section.settings.collection.url }}"
-          class="{% if section.settings.view_all_style == 'link' %}link underlined-link{% elsif section.settings.view_all_style == 'solid' %}button{% else %}button button--secondary{% endif %}"
-          aria-label="{{ 'sections.featured_collection.view_all_label' | t: collection_name: section.settings.collection.title | escape }}"
-        >
-          {{ 'sections.featured_collection.view_all' | t }}
-        </a>
-      </div>
-    {%- endif -%}
+    {%- comment -%} view-all moved into the title row (top-right) — see top of file {%- endcomment -%}
     {% if section.settings.image_shape == 'arch' %}
       {{ 'mask-arch.svg' | inline_asset_content }}
     {%- endif -%}

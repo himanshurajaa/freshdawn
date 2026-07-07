@@ -1,0 +1,163 @@
+{{ 'oj-marquee.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .oj-marquee-wrapper {
+    --bg-color: {{ section.settings.bg_color }};
+    --text-color: {{ section.settings.text_color }};
+    --border-color: {{ section.settings.border_color }};
+    --speed: {{ section.settings.scroll_speed }}s;
+    --font-size-d: {{ section.settings.font_size_desktop }}px;
+    --font-size-m: {{ section.settings.font_size_mobile }}px;
+    
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+
+<!-- 
+  We capture the blocks once and render them twice. 
+  This ensures the CSS marquee loops seamlessly without any JavaScript.
+-->
+{% capture marquee_items %}
+  {%- for block in section.blocks -%}
+    <span class="oj-marquee-item" {{ block.shopify_attributes }}>
+      {{ block.settings.text }}
+      <span class="oj-marquee-dot" aria-hidden="true"></span>
+    </span>
+  {%- endfor -%}
+{% endcapture %}
+
+<section class="oj-marquee-wrapper" aria-hidden="true">
+  <div class="oj-marquee-track">
+    <!-- Group 1 -->
+    <div class="oj-marquee-group">
+      {{ marquee_items }}
+      <!-- Duplicate items within the group to ensure it spans wide screens -->
+      {{ marquee_items }}
+    </div>
+    
+    <!-- Group 2 (Exact duplicate for seamless looping) -->
+    <div class="oj-marquee-group">
+      {{ marquee_items }}
+      {{ marquee_items }}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "OJ - Marquee",
+  "tag": "section",
+  "class": "section-oj-marquee",
+  "settings": [
+    {
+      "type": "range",
+      "id": "scroll_speed",
+      "min": 10,
+      "max": 60,
+      "step": 2,
+      "unit": "s",
+      "label": "Scroll Speed",
+      "info": "Lower number = faster scroll.",
+      "default": 22
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#f7f0ee"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#8a4a3e"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border Color",
+      "default": "#e8d5d1"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "font_size_desktop",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Font Size (Desktop)",
+      "default": 9
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "min": 8,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Font Size (Mobile)",
+      "default": 9
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 11
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 11
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text_item",
+      "name": "Marquee Text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Handcrafted in Jaipur"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "OJ - Marquee",
+      "blocks": [
+        { "type": "text_item", "settings": { "text": "Handcrafted in Jaipur" } },
+        { "type": "text_item", "settings": { "text": "100+ Skilled Artisans" } },
+        { "type": "text_item", "settings": { "text": "Rooted in Culture" } },
+        { "type": "text_item", "settings": { "text": "Zero Waste Policy" } },
+        { "type": "text_item", "settings": { "text": "Made to Order Only" } },
+        { "type": "text_item", "settings": { "text": "Global in Spirit" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

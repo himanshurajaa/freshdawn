@@ -1,0 +1,174 @@
+/* =======================================
+   SECTION SCAFFOLD STYLES
+   ======================================= */
+.oj-sec-wrapper {
+  background: var(--bg-color, transparent);
+  padding-top: var(--padding-top-d);
+  padding-bottom: var(--padding-bottom-d);
+}
+
+.oj-sec-head {
+  padding: 0 20px 18px;
+}
+
+.oj-sec-eye {
+  font-family: 'DM Mono', monospace;
+  font-size: var(--sec-eye-size-d, 8.5px);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--eye-color, #9a8680);
+  margin-bottom: 6px;
+}
+
+.oj-sec-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: var(--sec-title-size-d, 28px);
+  font-weight: 400;
+  color: var(--title-color, #1c1412);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.oj-sec-title em {
+  font-style: italic;
+  color: var(--accent-color, #68342b);
+}
+
+/* =======================================
+   HORIZONTAL SCROLL CAROUSEL
+   ======================================= */
+.oj-edit-scroll {
+  display: flex;
+  gap: 12px;
+  padding: 0 20px;
+  overflow-x: auto;
+  scrollbar-width: none; /* Firefox */
+  scroll-snap-type: x mandatory;
+}
+
+.oj-edit-scroll::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+/* =======================================
+   CAROUSEL CARDS
+   ======================================= */
+.oj-edit-card {
+  flex: 0 0 78%; /* 78% width to peek the next card on mobile */
+  aspect-ratio: 3/4; /* Keeps the tall poster look */
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  scroll-snap-align: start;
+  cursor: pointer;
+  text-decoration: none;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Protect empty structural divs */
+.oj-edit-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 1;
+  display: block !important;
+}
+
+.oj-edit-frame {
+  position: absolute;
+  inset: 12px;
+  border: 0.5px solid rgba(255,255,255,0.35);
+  pointer-events: none;
+  z-index: 2;
+  display: block !important;
+}
+
+.oj-edit-idx {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  font-family: 'DM Mono', monospace;
+  font-size: var(--idx-size-d, 8.5px);
+  letter-spacing: 0.2em;
+  color: rgba(255,255,255,0.7);
+  z-index: 3;
+}
+
+.oj-edit-content {
+  position: relative;
+  z-index: 3;
+  padding: 0 22px 26px;
+  width: 100%;
+}
+
+.oj-edit-card-eye {
+  font-family: 'DM Mono', monospace;
+  font-size: var(--card-eye-size-d, 8px);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 7px;
+}
+
+.oj-edit-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: var(--card-title-size-d, 30px);
+  font-weight: 300;
+  line-height: 1.05;
+  color: #fff;
+  margin: 0 0 12px;
+}
+
+.oj-edit-name em {
+  font-style: italic;
+}
+
+.oj-edit-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: var(--cta-size-d, 9px);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #fff;
+  border-bottom: 0.5px solid rgba(255,255,255,0.55);
+  padding-bottom: 3px;
+  transition: opacity 0.3s ease;
+}
+
+.oj-edit-card:hover .oj-edit-cta {
+  opacity: 0.7;
+}
+
+.oj-edit-cta svg {
+  width: 11px;
+  height: 11px;
+}
+
+/* =======================================
+   RESPONSIVE OVERRIDES
+   ======================================= */
+@media (min-width: 768px) {
+  /* Show 3 or 4 cards on desktop instead of just 1 peeking */
+  .oj-edit-card { 
+    flex: 0 0 calc(33.333% - 8px); 
+  }
+}
+
+@media (max-width: 749px) {
+  .oj-sec-wrapper {
+    padding-top: var(--padding-top-m);
+    padding-bottom: var(--padding-bottom-m);
+  }
+  .oj-sec-eye { font-size: var(--sec-eye-size-m); }
+  .oj-sec-title { font-size: var(--sec-title-size-m); }
+  
+  .oj-edit-idx { font-size: var(--idx-size-m); }
+  .oj-edit-card-eye { font-size: var(--card-eye-size-m); }
+  .oj-edit-name { font-size: var(--card-title-size-m); }
+  .oj-edit-cta { font-size: var(--cta-size-m); }
+}

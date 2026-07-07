@@ -1,0 +1,152 @@
+/* =======================================
+   POSTER (NEW ARRIVALS) STYLES
+   ======================================= */
+.oj-poster-wrapper {
+  display: grid;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, #d9c2bc 0%, #c4a49c 45%, #a87c70 100%); /* Fallback if no image */
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Stack all child elements in the same grid cell */
+.oj-poster-media,
+.oj-poster-overlay,
+.oj-poster-frame-layer,
+.oj-poster-corner,
+.oj-poster-glyph,
+.oj-poster-content {
+  grid-area: 1 / 1;
+}
+
+/* 1. Media Layer */
+.oj-poster-media {
+  width: 100%;
+}
+
+.oj-poster-img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+/* 2. Color Overlay Layer */
+.oj-poster-overlay {
+  background: var(--overlay-color);
+  opacity: var(--overlay-opacity);
+  pointer-events: none;
+  z-index: 2;
+  display: block !important;
+}
+
+/* 3. Border Frame Layer */
+.oj-poster-frame-layer {
+  position: relative;
+  pointer-events: none;
+  z-index: 3;
+}
+.oj-poster-frame {
+  position: absolute;
+  inset: 14px;
+  border: 0.5px solid rgba(255,255,255,0.4);
+  display: block !important; /* Prevent Dawn from hiding empty divs */
+}
+
+/* 4. Top Corner Text */
+.oj-poster-corner {
+  position: relative;
+  z-index: 4;
+  align-self: start;
+  justify-self: start;
+  margin-top: 26px;
+  margin-left: 26px;
+  font-family: 'DM Mono', monospace;
+  font-size: var(--corner-size-d, 8.5px);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+}
+
+/* 5. Background Glyphs (Large Letter) */
+.oj-poster-glyph {
+  position: relative;
+  z-index: 3;
+  align-self: start;
+  justify-self: end;
+  margin-top: -30px;
+  margin-right: -10px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 220px;
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(255,255,255,0.12);
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* 6. Main Content (Bottom Left) */
+.oj-poster-content {
+  position: relative;
+  z-index: 4;
+  align-self: end;
+  padding: 0 26px 34px;
+}
+
+.oj-poster-eye {
+  font-family: 'DM Mono', monospace;
+  font-size: var(--eye-size-d, 9px);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 10px;
+}
+
+.oj-poster-h {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: var(--heading-size-d, 46px);
+  font-weight: 300;
+  line-height: 1.0;
+  color: var(--text-color, #fff);
+  margin-bottom: 16px;
+}
+
+.oj-poster-h em {
+  font-style: italic;
+  color: var(--accent-color, #fff);
+}
+
+.oj-poster-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-color, #fff);
+  border-bottom: 0.5px solid rgba(255,255,255,0.6);
+  padding-bottom: 4px;
+  transition: opacity 0.3s ease;
+}
+
+.oj-poster-wrapper:hover .oj-poster-cta {
+  opacity: 0.7;
+}
+
+.oj-poster-cta svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* =======================================
+   RESPONSIVE OVERRIDES
+   ======================================= */
+@media (max-width: 749px) {
+  .oj-poster-corner { font-size: var(--corner-size-m, 8.5px); }
+  .oj-poster-eye { font-size: var(--eye-size-m, 9px); }
+  .oj-poster-h { font-size: var(--heading-size-m, 40px); }
+}

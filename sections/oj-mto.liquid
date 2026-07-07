@@ -1,0 +1,262 @@
+{{ 'oj-mto.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .oj-mto-wrapper {
+    --bg-color: {{ section.settings.bg_color }};
+    --border-color: {{ section.settings.border_color }};
+    --text-color: {{ section.settings.text_color }};
+    --accent-color: {{ section.settings.accent_color }};
+    --brand-color: {{ section.settings.brand_color }};
+    --muted-color: {{ section.settings.muted_color }};
+    
+    --heading-size-d: {{ section.settings.heading_size_desktop }}px;
+    --heading-size-m: {{ section.settings.heading_size_mobile }}px;
+    --eye-size-d: {{ section.settings.eye_size_desktop }}px;
+    --eye-size-m: {{ section.settings.eye_size_mobile }}px;
+    
+    --num-size-d: {{ section.settings.num_size_desktop }}px;
+    --num-size-m: {{ section.settings.num_size_mobile }}px;
+    --lbl-size-d: {{ section.settings.lbl_size_desktop }}px;
+    --lbl-size-m: {{ section.settings.lbl_size_mobile }}px;
+    --sub-size-d: {{ section.settings.sub_size_desktop }}px;
+    --sub-size-m: {{ section.settings.sub_size_mobile }}px;
+
+    padding-top: {{ section.settings.padding_top_desktop }}px;
+    padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+  }
+
+  @media screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} .oj-mto-wrapper {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="oj-mto-wrapper">
+  <div class="oj-mto-inner">
+    
+    <div class="oj-mto-header">
+      {%- if section.settings.eye_text != blank -%}
+        <p class="oj-mto-eye">{{ section.settings.eye_text }}</p>
+      {%- endif -%}
+      
+      {%- if section.settings.heading != blank -%}
+        <h2 class="oj-mto-title">{{ section.settings.heading | newline_to_br }}</h2>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="oj-mto-grid">
+        {%- for block in section.blocks -%}
+          <div class="oj-mto-cell" {{ block.shopify_attributes }}>
+            <span class="oj-mto-num">{{ block.settings.number }}</span>
+            <span class="oj-mto-lbl">{{ block.settings.label }}</span>
+            <span class="oj-mto-sub">{{ block.settings.subtext }}</span>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "OJ - Stats Grid",
+  "tag": "section",
+  "class": "section-oj-mto",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header Content"
+    },
+    {
+      "type": "text",
+      "id": "eye_text",
+      "label": "Pre-heading (Eyebrow)",
+      "default": "The October Way"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Main Heading",
+      "default": "Made by Hand.\nWorn with Intention."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#f7f0ee"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border/Line Color",
+      "default": "#e8d5d1"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Main Text Color",
+      "default": "#1c1412"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Pre-heading Color",
+      "default": "#8a4a3e"
+    },
+    {
+      "type": "color",
+      "id": "brand_color",
+      "label": "Numbers Color",
+      "default": "#68342b"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Subtext Color",
+      "default": "#9a8680"
+    },
+    {
+      "type": "header",
+      "content": "Typography - Desktop"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "min": 20, "max": 60, "step": 1, "unit": "px",
+      "label": "Heading Size", "default": 40
+    },
+    {
+      "type": "range",
+      "id": "eye_size_desktop",
+      "min": 8, "max": 16, "step": 1, "unit": "px",
+      "label": "Pre-heading Size", "default": 10
+    },
+    {
+      "type": "range",
+      "id": "num_size_desktop",
+      "min": 30, "max": 100, "step": 2, "unit": "px",
+      "label": "Number Size", "default": 64
+    },
+    {
+      "type": "range",
+      "id": "lbl_size_desktop",
+      "min": 8, "max": 18, "step": 1, "unit": "px",
+      "label": "Label Size", "default": 12
+    },
+    {
+      "type": "range",
+      "id": "sub_size_desktop",
+      "min": 6, "max": 16, "step": 1, "unit": "px",
+      "label": "Subtext Size", "default": 9
+    },
+    {
+      "type": "header",
+      "content": "Typography - Mobile"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 20, "max": 50, "step": 1, "unit": "px",
+      "label": "Heading Size", "default": 27
+    },
+    {
+      "type": "range",
+      "id": "eye_size_mobile",
+      "min": 8, "max": 16, "step": 0.5, "unit": "px",
+      "label": "Pre-heading Size", "default": 8.5
+    },
+    {
+      "type": "range",
+      "id": "num_size_mobile",
+      "min": 30, "max": 80, "step": 2, "unit": "px",
+      "label": "Number Size", "default": 54
+    },
+    {
+      "type": "range",
+      "id": "lbl_size_mobile",
+      "min": 8, "max": 16, "step": 0.5, "unit": "px",
+      "label": "Label Size", "default": 10.5
+    },
+    {
+      "type": "range",
+      "id": "sub_size_mobile",
+      "min": 6, "max": 14, "step": 1, "unit": "px",
+      "label": "Subtext Size", "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0, "max": 100, "step": 2, "unit": "px",
+      "label": "Padding Top (Desktop)", "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0, "max": 100, "step": 2, "unit": "px",
+      "label": "Padding Bottom (Desktop)", "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0, "max": 100, "step": 2, "unit": "px",
+      "label": "Padding Top (Mobile)", "default": 44
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0, "max": 100, "step": 2, "unit": "px",
+      "label": "Padding Bottom (Mobile)", "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Highlight Number/Text",
+          "default": "100+"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Main Label",
+          "default": "Artisans"
+        },
+        {
+          "type": "text",
+          "id": "subtext",
+          "label": "Subtext",
+          "default": "In our studio"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "OJ - Stats Grid",
+      "blocks": [
+        { "type": "stat", "settings": { "number": "100+", "label": "Artisans", "subtext": "In our studio" } },
+        { "type": "stat", "settings": { "number": "100%", "label": "Handmade", "subtext": "Every stitch" } },
+        { "type": "stat", "settings": { "number": "MTO", "label": "Made to Order", "subtext": "Made for you" } },
+        { "type": "stat", "settings": { "number": "Zero", "label": "Waste Policy", "subtext": "Nothing spared" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,214 @@
+/* =======================================
+   UTILITY CLASSES (Display Logic)
+   ======================================= */
+@media screen and (max-width: 749px) {
+  .small-hide {
+    display: none !important;
+  }
+}
+
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .medium-hide {
+    display: none !important;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .large-up-hide {
+    display: none !important;
+  }
+}
+
+/* =======================================
+   SECTION STYLES
+   ======================================= */
+/* Grid Stacking for Auto-Height based on Media */
+.oj-hero-wrapper {
+  display: grid;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background: var(--brand);
+}
+
+.oj-hero-media,
+.oj-hero-tex,
+.oj-hero-overlay,
+.oj-hero-frame-wrapper,
+.oj-hero-content {
+  grid-area: 1 / 1;
+}
+
+/* 1. Media Layer */
+.oj-hero-media {
+  width: 100%;
+  /* Takes natural height of the image inside it */
+}
+
+.oj-hero-img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+/* 2. Texture Layer */
+.oj-hero-tex {
+  background-image: repeating-linear-gradient(0deg, #fff 0, #fff 0.5px, transparent 0.5px, transparent 5px);
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 3. Color Overlay Layer */
+.oj-hero-overlay {
+  background: var(--overlay-color);
+  opacity: var(--overlay-opacity);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 4. Frame Layer */
+.oj-hero-frame-wrapper {
+  position: relative;
+  pointer-events: none;
+  z-index: 3;
+}
+.oj-hero-frame {
+  position: absolute;
+  inset: 12px;
+  border: 0.5px solid rgba(255,255,255,0.14);
+}
+.oj-hero-letter {
+  position: absolute; 
+  bottom: -60px; 
+  right: -30px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 340px; 
+  font-weight: 300; 
+  font-style: italic;
+  color: rgba(255,255,255,0.05);
+  line-height: 1; 
+  user-select: none;
+}
+
+/* 5. Content Layer */
+.oj-hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 30px 40px 40px;
+  z-index: 4;
+  position: relative;
+}
+
+.oj-hero-top {
+  display: flex; 
+  justify-content: space-between; 
+  align-items: flex-start;
+  font-family: 'DM Mono', monospace;
+  font-size: 8.5px; 
+  letter-spacing: 0.2em; 
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  padding-top: 8px;
+}
+
+.oj-hero-center { 
+  padding: 40px 4px; 
+  text-align: center;
+}
+
+.oj-hero-drop {
+  font-family: 'DM Mono', monospace;
+  font-size: var(--drop-size-d); 
+  letter-spacing: 0.3em; 
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75); 
+  margin-bottom: 18px;
+}
+
+.oj-hero-h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: var(--heading-size-d); 
+  font-weight: 300; 
+  line-height: 0.98;
+  color: var(--text-color); 
+  letter-spacing: -0.015em; 
+  margin-bottom: 16px;
+}
+
+.oj-hero-h1 em { 
+  font-style: italic; 
+  color: var(--accent-color); 
+  display: block; 
+}
+
+.oj-hero-tag {
+  font-family: 'DM Sans', sans-serif;
+  font-size: var(--tag-size-d); 
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.75);
+  font-weight: 300;
+}
+
+.oj-hero-bottom { 
+  text-align: center; 
+}
+
+.oj-btn-hero {
+  display: inline-flex; 
+  align-items: center; 
+  gap: 10px;
+  background: var(--cream); 
+  color: var(--brand);
+  padding: 14px 28px; 
+  margin-bottom: 26px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; 
+  letter-spacing: 0.22em; 
+  text-transform: uppercase;
+  font-weight: 400;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.oj-btn-hero:hover {
+  opacity: 0.85;
+}
+
+.oj-btn-hero svg { 
+  width: 14px; 
+  height: 14px; 
+}
+
+.oj-hero-scroll {
+  font-family: 'DM Mono', monospace;
+  font-size: 8.5px; 
+  letter-spacing: 0.28em; 
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+@keyframes bob { 
+  0%,100% { transform: translateY(0); } 
+  50% { transform: translateY(4px); } 
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oj-hero-scroll { animation: none; }
+}
+
+/* =======================================
+   RESPONSIVE OVERRIDES
+   ======================================= */
+@media (max-width: 749px) {
+  .oj-hero-content {
+    padding: 20px 22px 30px;
+  }
+
+  .oj-hero-drop { font-size: var(--drop-size-m); }
+  .oj-hero-h1 { font-size: var(--heading-size-m); }
+  .oj-hero-tag { font-size: var(--tag-size-m); }
+}

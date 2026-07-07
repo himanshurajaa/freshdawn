@@ -1,0 +1,333 @@
+{{ 'oj-edit-carousel.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .oj-sec-wrapper {
+    --bg-color: {{ section.settings.bg_color }};
+    --eye-color: {{ section.settings.eye_color }};
+    --title-color: {{ section.settings.title_color }};
+    --accent-color: {{ section.settings.accent_color }};
+    
+    --sec-eye-size-d: {{ section.settings.sec_eye_size_desktop }}px;
+    --sec-eye-size-m: {{ section.settings.sec_eye_size_mobile }}px;
+    --sec-title-size-d: {{ section.settings.sec_title_size_desktop }}px;
+    --sec-title-size-m: {{ section.settings.sec_title_size_mobile }}px;
+
+    --idx-size-d: {{ section.settings.idx_size_desktop }}px;
+    --idx-size-m: {{ section.settings.idx_size_mobile }}px;
+    --card-eye-size-d: {{ section.settings.card_eye_size_desktop }}px;
+    --card-eye-size-m: {{ section.settings.card_eye_size_mobile }}px;
+    --card-title-size-d: {{ section.settings.card_title_size_desktop }}px;
+    --card-title-size-m: {{ section.settings.card_title_size_mobile }}px;
+    --cta-size-d: {{ section.settings.cta_size_desktop }}px;
+    --cta-size-m: {{ section.settings.cta_size_mobile }}px;
+
+    --padding-top-d: {{ section.settings.padding_top_desktop }}px;
+    --padding-bottom-d: {{ section.settings.padding_bottom_desktop }}px;
+    --padding-top-m: {{ section.settings.padding_top_mobile }}px;
+    --padding-bottom-m: {{ section.settings.padding_bottom_mobile }}px;
+  }
+{%- endstyle -%}
+
+<!-- Format total block count for index fraction (e.g. 03) -->
+{%- capture total_blocks -%}
+  {%- if section.blocks.size < 10 -%}0{{ section.blocks.size }}{%- else -%}{{ section.blocks.size }}{%- endif -%}
+{%- endcapture -%}
+
+<section class="oj-sec-wrapper">
+  
+  <div class="oj-sec-head">
+    {%- if section.settings.sec_eye != blank -%}
+      <p class="oj-sec-eye">{{ section.settings.sec_eye }}</p>
+    {%- endif -%}
+    
+    {%- if section.settings.sec_title != blank -%}
+      <h2 class="oj-sec-title">{{ section.settings.sec_title }}</h2>
+    {%- endif -%}
+  </div>
+
+  <div class="oj-edit-scroll">
+    {%- for block in section.blocks -%}
+      
+      <!-- Format current index (e.g. 01, 02) -->
+      {%- capture current_idx -%}
+        {%- if forloop.index < 10 -%}0{{ forloop.index }}{%- else -%}{{ forloop.index }}{%- endif -%}
+      {%- endcapture -%}
+
+      <a href="{{ block.settings.link | default: '#' }}" class="oj-edit-card" {{ block.shopify_attributes }} 
+         style="
+           {%- if block.settings.image != blank -%}
+             background-image: url('{{ block.settings.image | image_url: width: 800 }}');
+           {%- else -%}
+             background: linear-gradient(160deg, {{ block.settings.color_1 }}, {{ block.settings.color_2 }});
+           {%- endif -%}
+         ">
+        
+        <!-- Dark gradient overlay for text readability if an image is used -->
+        {%- if block.settings.image != blank -%}
+          <div class="oj-edit-overlay" aria-hidden="true"></div>
+        {%- endif -%}
+
+        <!-- Card Frame -->
+        <div class="oj-edit-frame" aria-hidden="true"></div>
+        
+        <!-- Index Counter -->
+        <span class="oj-edit-idx">{{ current_idx }} / {{ total_blocks }}</span>
+        
+        <!-- Card Content -->
+        <div class="oj-edit-content">
+          {%- if block.settings.eye != blank -%}
+            <p class="oj-edit-card-eye">{{ block.settings.eye }}</p>
+          {%- endif -%}
+          
+          {%- if block.settings.title != blank -%}
+            <h3 class="oj-edit-name">{{ block.settings.title | newline_to_br }}</h3>
+          {%- endif -%}
+          
+          {%- if block.settings.btn_label != blank -%}
+            <span class="oj-edit-cta">
+              {{ block.settings.btn_label }} 
+              <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-arrow-right" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                <path d="M5 12l14 0" />
+                <path d="M13 18l6 -6" />
+                <path d="M13 6l6 6" />
+              </svg>
+            </span>
+          {%- endif -%}
+        </div>
+
+      </a>
+    {%- endfor -%}
+  </div>
+
+</section>
+
+{% schema %}
+{
+  "name": "OJ - Edit Carousel",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "sec_eye",
+      "label": "Section Eyebrow",
+      "default": "For Him"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "sec_title",
+      "label": "Section Title",
+      "default": "The Men's <em>Edit</em>",
+      "info": "Use italics to apply the accent color."
+    },
+    {
+      "type": "header",
+      "content": "Section Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "transparent"
+    },
+    {
+      "type": "color",
+      "id": "eye_color",
+      "label": "Eyebrow Text Color",
+      "default": "#9a8680"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#1c1412"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Title Accent Color (Italic)",
+      "default": "#68342b"
+    },
+    {
+      "type": "header",
+      "content": "Section Typography (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "sec_eye_size_desktop",
+      "min": 8, "max": 18, "step": 0.5, "unit": "px",
+      "label": "Section Eyebrow Size", "default": 8.5
+    },
+    {
+      "type": "range",
+      "id": "sec_title_size_desktop",
+      "min": 20, "max": 60, "step": 1, "unit": "px",
+      "label": "Section Title Size", "default": 28
+    },
+    {
+      "type": "header",
+      "content": "Section Typography (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "sec_eye_size_mobile",
+      "min": 8, "max": 16, "step": 0.5, "unit": "px",
+      "label": "Section Eyebrow Size", "default": 8.5
+    },
+    {
+      "type": "range",
+      "id": "sec_title_size_mobile",
+      "min": 20, "max": 40, "step": 1, "unit": "px",
+      "label": "Section Title Size", "default": 28
+    },
+    {
+      "type": "header",
+      "content": "Card Typography (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "idx_size_desktop",
+      "min": 8, "max": 16, "step": 0.5, "unit": "px",
+      "label": "Index Number Size", "default": 8.5
+    },
+    {
+      "type": "range",
+      "id": "card_eye_size_desktop",
+      "min": 8, "max": 16, "step": 0.5, "unit": "px",
+      "label": "Card Eyebrow Size", "default": 8
+    },
+    {
+      "type": "range",
+      "id": "card_title_size_desktop",
+      "min": 20, "max": 50, "step": 1, "unit": "px",
+      "label": "Card Title Size", "default": 30
+    },
+    {
+      "type": "range",
+      "id": "cta_size_desktop",
+      "min": 8, "max": 16, "step": 0.5, "unit": "px",
+      "label": "Button Size", "default": 9
+    },
+    {
+      "type": "header",
+      "content": "Card Typography (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "idx_size_mobile",
+      "min": 8, "max": 16, "step": 0.5, "unit": "px",
+      "label": "Index Number Size", "default": 8.5
+    },
+    {
+      "type": "range",
+      "id": "card_eye_size_mobile",
+      "min": 8, "max": 16, "step": 0.5, "unit": "px",
+      "label": "Card Eyebrow Size", "default": 8
+    },
+    {
+      "type": "range",
+      "id": "card_title_size_mobile",
+      "min": 20, "max": 40, "step": 1, "unit": "px",
+      "label": "Card Title Size", "default": 30
+    },
+    {
+      "type": "range",
+      "id": "cta_size_mobile",
+      "min": 8, "max": 16, "step": 0.5, "unit": "px",
+      "label": "Button Size", "default": 9
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0, "max": 100, "step": 2, "unit": "px",
+      "label": "Padding Top (Desktop)", "default": 34
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0, "max": 100, "step": 2, "unit": "px",
+      "label": "Padding Bottom (Desktop)", "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0, "max": 100, "step": 2, "unit": "px",
+      "label": "Padding Top (Mobile)", "default": 34
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0, "max": 100, "step": 2, "unit": "px",
+      "label": "Padding Bottom (Mobile)", "default": 30
+    }
+  ],
+  "blocks": [
+    {
+      "type": "edit_card",
+      "name": "Edit Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card Background Image",
+          "info": "If left blank, the gradient colors below will be used."
+        },
+        {
+          "type": "color",
+          "id": "color_1",
+          "label": "Gradient Start Color",
+          "default": "#7a8a72"
+        },
+        {
+          "type": "color",
+          "id": "color_2",
+          "label": "Gradient End Color",
+          "default": "#4f5c4a"
+        },
+        {
+          "type": "text",
+          "id": "eye",
+          "label": "Eyebrow Text",
+          "default": "Everyday Craft"
+        },
+        {
+          "type": "textarea",
+          "id": "title",
+          "label": "Heading",
+          "default": "Men's\n<em>Shirts</em>",
+          "info": "Use <em> around text to italicize it."
+        },
+        {
+          "type": "text",
+          "id": "btn_label",
+          "label": "Button Label",
+          "default": "Shop Now"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "OJ - Edit Carousel",
+      "blocks": [
+        { "type": "edit_card", "settings": { "color_1": "#7a8a72", "color_2": "#4f5c4a", "eye": "Everyday Craft", "title": "Men's\n<em>Shirts</em>" } },
+        { "type": "edit_card", "settings": { "color_1": "#9c6b5c", "color_2": "#68342b", "eye": "Occasion Wear", "title": "The Festive\n<em>Edit</em>" } },
+        { "type": "edit_card", "settings": { "color_1": "#b0a18c", "color_2": "#7d6f58", "eye": "Styled by October", "title": "Shop\n<em>the Look</em>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

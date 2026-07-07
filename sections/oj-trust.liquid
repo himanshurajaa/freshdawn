@@ -1,0 +1,82 @@
+{{ 'oj-trust.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .oj-trust-wrapper {
+    --bg-color: {{ section.settings.bg_color }};
+    --text-color: {{ section.settings.text_color }};
+    --sep-color: {{ section.settings.sep_color }};
+  }
+{%- endstyle -%}
+
+<section class="oj-trust-wrapper">
+  {%- for block in section.blocks -%}
+    
+    <!-- Trust Item -->
+    <div class="oj-trust-item" {{ block.shopify_attributes }}>
+      {{ block.settings.text }}
+    </div>
+    
+    <!-- Separator (Only renders if it's NOT the last item) -->
+    {%- if forloop.last == false -%}
+      <div class="oj-trust-sep" aria-hidden="true"></div>
+    {%- endif -%}
+
+  {%- endfor -%}
+</section>
+
+{% schema %}
+{
+  "name": "OJ - Trust Bar",
+  "tag": "section",
+  "class": "section-oj-trust",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#4a2420"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#e8d5d1"
+    },
+    {
+      "type": "color",
+      "id": "sep_color",
+      "label": "Separator Line Color",
+      "default": "#60403c"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "trust_item",
+      "name": "Trust Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Trust Feature"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "OJ - Trust Bar",
+      "blocks": [
+        { "type": "trust_item", "settings": { "text": "Made to Order" } },
+        { "type": "trust_item", "settings": { "text": "Zero Waste" } },
+        { "type": "trust_item", "settings": { "text": "100+ Artisans" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,299 @@
+{%- comment -%}
+  October Jaipur — "Shop by World" category tiles.
+  Mixed-size coloured/photo tiles with an overlaid label + sub and a large faded letter.
+  No stock Dawn section does this (checked collection-list / collage / multicolumn).
+  Mobile values are taken verbatim from the mockup; desktop is the scaled-up "B" layout.
+  Uses Dawn tokens (heading font, --page-width, colour schemes). No new global vars, no !important.
+{%- endcomment -%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .oj-sbw__inner {
+    padding: 0 1.5rem;
+  }
+  #shopify-section-{{ section.id }} .oj-sbw__head {
+    margin-bottom: 16px;
+  }
+  #shopify-section-{{ section.id }} .oj-sbw__title {
+    margin: 0;
+    font-size: 2.6rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  #shopify-section-{{ section.id }} .oj-sbw__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #shopify-section-{{ section.id }} .oj-sbw__tile {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    text-decoration: none;
+    color: #fff;
+    border: 0.5px solid rgba(var(--color-foreground), 0.15);
+  }
+  #shopify-section-{{ section.id }} .oj-sbw__tile--full { grid-column: 1 / -1; }
+  #shopify-section-{{ section.id }} .oj-sbw__tile--tall { min-height: 168px; }
+  #shopify-section-{{ section.id }} .oj-sbw__tile--medium { min-height: 130px; }
+  #shopify-section-{{ section.id }} .oj-sbw__tile--short { min-height: 100px; }
+
+  #shopify-section-{{ section.id }} .oj-sbw__img {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  #shopify-section-{{ section.id }} .oj-sbw__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.05));
+  }
+  #shopify-section-{{ section.id }} .oj-sbw__pattern {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0.06;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 0, transparent 50%);
+    background-size: 16px 16px;
+  }
+  #shopify-section-{{ section.id }} .oj-sbw__letter {
+    position: absolute;
+    top: -10px;
+    right: 10px;
+    z-index: 1;
+    pointer-events: none;
+    font-family: var(--font-heading-family);
+    font-size: 100px;
+    font-weight: 300;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.07);
+  }
+  #shopify-section-{{ section.id }} .oj-sbw__content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 14px;
+  }
+  #shopify-section-{{ section.id }} .oj-sbw__label {
+    display: block;
+    font-family: var(--font-heading-family);
+    font-size: 20px;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    color: #fff;
+  }
+  #shopify-section-{{ section.id }} .oj-sbw__sub {
+    display: block;
+    margin-top: 2px;
+    font-size: 8.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  @media screen and (min-width: 750px) {
+    #shopify-section-{{ section.id }} .oj-sbw__inner {
+      max-width:none;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    #shopify-section-{{ section.id }} .oj-sbw__head { margin-bottom: 24px; padding: 0 5rem; }
+    #shopify-section-{{ section.id }} .oj-sbw__title { font-size: 3.6rem; }
+    #shopify-section-{{ section.id }} .oj-sbw__grid { gap: 12px; }
+    #shopify-section-{{ section.id }} .oj-sbw__tile--tall { min-height: 260px; }
+    #shopify-section-{{ section.id }} .oj-sbw__tile--medium { min-height: 220px; }
+    #shopify-section-{{ section.id }} .oj-sbw__tile--short { min-height: 150px; }
+    #shopify-section-{{ section.id }} .oj-sbw__letter { top: -18px; right: 18px; font-size: 160px; }
+    #shopify-section-{{ section.id }} .oj-sbw__content { padding: 22px; }
+    #shopify-section-{{ section.id }} .oj-sbw__label { font-size: 30px; }
+    #shopify-section-{{ section.id }} .oj-sbw__sub { font-size: 10px; }
+  }
+{%- endstyle -%}
+
+<div class="oj-sbw color-{{ section.settings.color_scheme }}">
+  <div class="oj-sbw__inner">
+    {%- if section.settings.heading != blank -%}
+      <div class="oj-sbw__head">
+        <h2 class="oj-sbw__title">{{ section.settings.heading | escape }}</h2>
+      </div>
+    {%- endif -%}
+
+    <div class="oj-sbw__grid">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign letter = block.settings.letter
+          if letter == blank
+            assign letter = block.settings.label | strip | slice: 0
+          endif
+          assign tile_class = 'oj-sbw__tile oj-sbw__tile--' | append: block.settings.width | append: ' oj-sbw__tile--' | append: block.settings.size
+        -%}
+        {%- capture tile_inner -%}
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 1000 | image_tag: class: 'oj-sbw__img', loading: 'lazy', widths: '300,500,700,900,1100', sizes: '(min-width: 750px) 50vw, 100vw', alt: block.settings.label | escape }}
+            <span class="oj-sbw__overlay"></span>
+          {%- endif -%}
+          {% comment %} <span class="oj-sbw__pattern"></span>
+          {%- if letter != blank -%}<span class="oj-sbw__letter">{{ letter | escape }}</span>{%- endif -%} {% endcomment %}
+          <span class="oj-sbw__content">
+            <span class="oj-sbw__label">{{ block.settings.label | escape }}</span>
+            {%- if block.settings.sub != blank -%}<span class="oj-sbw__sub">{{ block.settings.sub | escape }}</span>{%- endif -%}
+          </span>
+        {%- endcapture -%}
+        {%- if block.settings.link != blank -%}
+          <a
+            {{ block.shopify_attributes }}
+            href="{{ block.settings.link }}"
+            class="{{ tile_class }}"
+            style="background-color: {{ block.settings.bg_color }};"
+          >{{ tile_inner }}</a>
+        {%- else -%}
+          <div
+            {{ block.shopify_attributes }}
+            class="{{ tile_class }}"
+            style="background-color: {{ block.settings.bg_color }};"
+          >{{ tile_inner }}</div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Shop by World",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop by World"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Category tile",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Category"
+        },
+        {
+          "type": "text",
+          "id": "sub",
+          "label": "Small caption"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link (collection or page)"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Background colour",
+          "default": "#68342B"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Background photo (optional)",
+          "info": "If set, replaces the background colour."
+        },
+        {
+          "type": "text",
+          "id": "letter",
+          "label": "Large letter (optional)",
+          "info": "Leave blank to use the first letter of the label."
+        },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "Width",
+          "options": [
+            { "value": "full", "label": "Full width" },
+            { "value": "half", "label": "Half" }
+          ],
+          "default": "half"
+        },
+        {
+          "type": "select",
+          "id": "size",
+          "label": "Height",
+          "options": [
+            { "value": "tall", "label": "Tall" },
+            { "value": "medium", "label": "Medium" },
+            { "value": "short", "label": "Short" }
+          ],
+          "default": "medium"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Shop by World",
+      "blocks": [
+        {
+          "type": "tile",
+          "settings": {
+            "label": "Apparel — Women",
+            "sub": "Co-ords · Dresses · Shirts · Pants",
+            "bg_color": "#68342B",
+            "width": "full",
+            "size": "tall"
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "label": "Men",
+            "sub": "Indie Sets · Shirts",
+            "bg_color": "#4A2420",
+            "width": "half",
+            "size": "medium"
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "label": "Leather",
+            "sub": "Bags · Wallets",
+            "bg_color": "#8A4A3E",
+            "width": "half",
+            "size": "medium"
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "label": "Gifting",
+            "sub": "For Him · For Her · For Couples · For Home",
+            "bg_color": "#3A2820",
+            "width": "full",
+            "size": "short"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

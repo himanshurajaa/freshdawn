@@ -1,0 +1,139 @@
+/* =======================================
+   MTO STATS GRID STYLES
+   ======================================= */
+.oj-mto-wrapper {
+  background: var(--bg-color);
+  border-top: 0.5px solid var(--border-color);
+  border-bottom: 0.5px solid var(--border-color);
+}
+
+.oj-mto-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.oj-mto-header {
+  text-align: center;
+  margin-bottom: 34px;
+  padding: 0 20px;
+}
+
+.oj-mto-eye {
+  font-family: 'DM Mono', monospace;
+  font-size: var(--eye-size-d, 10px);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin-bottom: 12px;
+}
+
+.oj-mto-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: var(--heading-size-d, 40px);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--text-color);
+  line-height: 1.25;
+  margin: 0;
+}
+
+/* Grid Layout with inner borders.
+  We apply a border to the right and bottom of every cell, 
+  and then use pseudo-classes to remove the outer edges.
+*/
+.oj-mto-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 0.5px solid var(--border-color);
+}
+
+.oj-mto-cell {
+  padding: 40px 20px;
+  text-align: center;
+  border-right: 0.5px solid var(--border-color);
+  border-bottom: 0.5px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Remove right border on the last item of a row (Desktop: every 4th) */
+.oj-mto-cell:nth-child(4n) {
+  border-right: none;
+}
+
+/* Remove bottom border on the last row (Desktop) */
+.oj-mto-cell:nth-child(4n+1):nth-last-child(-n+4),
+.oj-mto-cell:nth-child(4n+1):nth-last-child(-n+4) ~ .oj-mto-cell {
+  border-bottom: none;
+}
+
+.oj-mto-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: var(--num-size-d, 64px);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--brand-color);
+  letter-spacing: -0.02em;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.oj-mto-lbl {
+  font-family: 'DM Sans', sans-serif;
+  font-size: var(--lbl-size-d, 12px);
+  letter-spacing: 0.08em;
+  color: var(--text-color);
+  display: block;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.oj-mto-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: var(--sub-size-d, 9px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted-color);
+  display: block;
+}
+
+/* =======================================
+   RESPONSIVE OVERRIDES
+   ======================================= */
+@media screen and (max-width: 990px) {
+  .oj-mto-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Reset desktop borders */
+  .oj-mto-cell:nth-child(4n) {
+    border-right: 0.5px solid var(--border-color);
+  }
+  .oj-mto-cell:nth-child(4n+1):nth-last-child(-n+4),
+  .oj-mto-cell:nth-child(4n+1):nth-last-child(-n+4) ~ .oj-mto-cell {
+    border-bottom: 0.5px solid var(--border-color);
+  }
+
+  /* Apply mobile borders (2 columns) */
+  .oj-mto-cell:nth-child(2n) {
+    border-right: none;
+  }
+  .oj-mto-cell:nth-child(2n+1):nth-last-child(-n+2),
+  .oj-mto-cell:nth-child(2n+1):nth-last-child(-n+2) ~ .oj-mto-cell {
+    border-bottom: none;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .oj-mto-eye { font-size: var(--eye-size-m, 8.5px); }
+  .oj-mto-title { font-size: var(--heading-size-m, 27px); }
+  .oj-mto-num { font-size: var(--num-size-m, 54px); margin-bottom: 8px; }
+  .oj-mto-lbl { font-size: var(--lbl-size-m, 10.5px); margin-bottom: 2px; }
+  .oj-mto-sub { font-size: var(--sub-size-m, 8px); }
+  
+  .oj-mto-cell {
+    padding: 26px 14px;
+  }
+}

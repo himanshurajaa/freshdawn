@@ -1,0 +1,210 @@
+/* =======================================
+   ARTISAN SPOTLIGHT STYLES
+   ======================================= */
+.oj-artisan-wrapper {
+  background: var(--bg-color, #68342b);
+  padding: var(--padding-top-d) 22px var(--padding-bottom-d);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Texture Overlay */
+.oj-artisan-tex {
+  position: absolute;
+  inset: 0;
+  opacity: var(--tex-opacity, 0.05);
+  pointer-events: none;
+  background-image: repeating-linear-gradient(90deg, #fff 0, #fff 0.5px, transparent 0.5px, transparent 6px);
+  z-index: 1;
+  display: block !important; /* Protect empty structural div */
+}
+
+/* Text Content */
+.oj-artisan-eye {
+  font-family: 'DM Mono', monospace;
+  font-size: var(--eye-size-d, 8.5px);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted-color, rgba(255,255,255,0.5));
+  margin: 0 0 10px 0;
+  position: relative;
+  z-index: 2;
+}
+
+.oj-artisan-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: var(--title-size-d, 34px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--text-color, #fff);
+  margin: 0 0 24px 0;
+  position: relative;
+  z-index: 2;
+}
+
+.oj-artisan-title em {
+  font-style: italic;
+  color: var(--accent-color, #e8d5d1);
+}
+
+/* 
+  Photo Container - Grid Stacking 
+  Allows the image to define the natural height 
+*/
+.oj-artisan-photo {
+  position: relative;
+  margin-bottom: 18px;
+  background: linear-gradient(165deg, #8a5346, #5a2c24);
+  z-index: 2;
+  display: grid;
+  overflow: hidden;
+}
+
+/* Fallback aspect ratio if no image is uploaded */
+.oj-artisan-photo.no-image {
+  aspect-ratio: 4/5;
+}
+
+.oj-artisan-img,
+.oj-artisan-photo-frame-layer,
+.oj-artisan-photo-glyph {
+  grid-area: 1 / 1;
+}
+
+.oj-artisan-img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+.oj-artisan-photo-frame-layer {
+  position: relative;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.oj-artisan-photo-frame {
+  position: absolute;
+  inset: 10px;
+  border: 0.5px solid rgba(255,255,255,0.3);
+  display: block !important; /* Protect empty structural div */
+}
+
+/* Center the decorative glyph */
+.oj-artisan-photo-glyph {
+  place-self: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 88px;
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(255,255,255,0.14);
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Meta Info (Name, Years, Craft) */
+.oj-artisan-meta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+
+.oj-artisan-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: var(--name-size-d, 21px);
+  font-weight: 400;
+  color: var(--text-color, #fff);
+  margin: 0 0 3px 0;
+}
+
+.oj-artisan-craft {
+  font-family: 'DM Mono', monospace;
+  font-size: var(--craft-size-d, 8.5px);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted-color, rgba(255,255,255,0.5));
+  margin: 0;
+}
+
+.oj-artisan-years {
+  font-family: 'DM Mono', monospace;
+  font-size: var(--years-size-d, 8.5px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-color, #e8d5d1);
+  text-align: right;
+  margin: 0;
+}
+
+/* Quote */
+.oj-artisan-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: var(--quote-size-d, 17px);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--quote-color, rgba(255,255,255,0.75));
+  line-height: 1.55;
+  border-left: 0.5px solid rgba(255,255,255,0.3);
+  padding-left: 16px;
+  margin: 0 0 24px 0;
+  position: relative;
+  z-index: 2;
+}
+
+/* Button */
+.oj-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0.5px solid rgba(255,255,255,0.4);
+  color: var(--text-color, #fff);
+  padding: 12px 22px;
+  font-family: 'DM Mono', monospace;
+  font-size: var(--btn-size-d, 9.5px);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: transparent;
+  position: relative;
+  z-index: 2;
+  text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.oj-btn-ghost:hover {
+  background: var(--text-color, #fff);
+  color: var(--bg-color, #68342b);
+}
+
+.oj-btn-ghost svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* =======================================
+   RESPONSIVE OVERRIDES
+   ======================================= */
+@media (min-width: 768px) {
+  /* Constrain the max-width on desktop to preserve the portrait poster aesthetic */
+  .oj-artisan-inner {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 749px) {
+  .oj-artisan-wrapper {
+    padding: var(--padding-top-m) 22px var(--padding-bottom-m);
+  }
+  .oj-artisan-eye { font-size: var(--eye-size-m); }
+  .oj-artisan-title { font-size: var(--title-size-m); }
+  .oj-artisan-name { font-size: var(--name-size-m); }
+  .oj-artisan-craft { font-size: var(--craft-size-m); }
+  .oj-artisan-years { font-size: var(--years-size-m); }
+  .oj-artisan-quote { font-size: var(--quote-size-m); }
+  .oj-btn-ghost { font-size: var(--btn-size-m); }
+}

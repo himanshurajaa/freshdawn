@@ -1,0 +1,66 @@
+/* =======================================
+   MARQUEE STYLES
+   ======================================= */
+.oj-marquee-wrapper {
+  overflow: hidden;
+  border-top: 0.5px solid var(--border-color);
+  border-bottom: 0.5px solid var(--border-color);
+  background: var(--bg-color);
+  display: flex;
+  user-select: none;
+}
+
+.oj-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ojMarqueeScroll var(--speed, 22s) linear infinite;
+}
+
+/* Pause animation on hover for better readability */
+.oj-marquee-wrapper:hover .oj-marquee-track {
+  animation-play-state: paused;
+}
+
+.oj-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px; /* Matches the gap to ensure a seamless loop */
+}
+
+.oj-marquee-item {
+  font-family: 'DM Mono', monospace;
+  font-size: var(--font-size-d);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-color);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 
+  Enforcing display: block !important so Dawn theme 
+  doesn't hide this empty element 
+*/
+.oj-marquee-dot {
+  display: block !important; 
+  width: 3px;
+  height: 3px;
+  background: var(--text-color);
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+@keyframes ojMarqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); } /* Moves exactly one group width */
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+  .oj-marquee-item {
+    font-size: var(--font-size-m);
+  }
+}

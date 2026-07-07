@@ -271,6 +271,9 @@
 }
 
 .card__badge {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
   align-self: flex-end;
   grid-row-start: 3;
   justify-self: flex-start;
@@ -593,3 +596,62 @@
     clip-path: polygon(var(--shape--blob-5));
   }
 }
+
+/* October Jaipur product-card additions (material line, tag badge, wishlist chip) */
+.card__material {
+  font-size: 0.95rem;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(var(--color-foreground), 0.6);
+  margin-bottom: 0.3rem;
+}
+
+.card__badge .badge--oj {
+  border: 0;
+  border-radius: 0;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.9rem;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  /* defaults when a badge metaobject leaves BG / Text colour blank */
+  background: rgb(var(--color-button));
+  color: #ffffff;
+}
+/* .card__wishlist — deferred, will be added last */
+
+/* mockup type sizes: name 15px (clamped to 1 line), price 13px */
+.card__heading {
+  font-size: 1.5rem;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  overflow: hidden;
+}
+
+.card-information .price {
+  font-size: 1.3rem;
+}
+
+/* Desktop: scale card type up from the mobile mockup sizes */
+@media screen and (min-width: 750px) {
+  .card__material {
+    font-size: 1.1rem;
+  }
+
+  .card__badge .badge--oj {
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .card__heading {
+    font-size: 1.9rem;
+  }
+
+  .card-information .price {
+    font-size: 1.5rem;
+  }
+}
+

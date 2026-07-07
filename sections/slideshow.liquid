@@ -3,12 +3,19 @@
 {{ 'component-slideshow.css' | asset_url | stylesheet_tag }}
 
 {%- if section.settings.slide_height == 'adapt_image' and section.blocks.first.settings.image != blank -%}
+  {%- liquid
+    assign first_slide = section.blocks.first.settings
+    assign mobile_ar = first_slide.image.aspect_ratio
+    if first_slide.mobile_image != blank
+      assign mobile_ar = first_slide.mobile_image.aspect_ratio
+    endif
+  -%}
   {%- style -%}
     @media screen and (max-width: 749px) {
       #Slider-{{ section.id }}::before,
       #Slider-{{ section.id }} .media::before,
       #Slider-{{ section.id }}:not(.banner--mobile-bottom) .banner__content::before {
-        padding-bottom: {{ 1 | divided_by: section.blocks.first.settings.image.aspect_ratio | times: 100 }}%;
+        padding-bottom: {{ 1 | divided_by: mobile_ar | times: 100 }}%;
         content: '';
         display: block;
       }
@@ -24,6 +31,17 @@
     }
   {%- endstyle -%}
 {%- endif -%}
+
+{%- style -%}
+  #Slider-{{ section.id }} .slideshow__media > picture > img {
+    display: block;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+{%- endstyle -%}
+
 
 <slideshow-component
   class="slider-mobile-gutter{% if section.settings.layout == 'grid' %} page-width{% endif %}{% if section.settings.show_text_below %} mobile-text-below{% endif %}"
@@ -136,18 +154,30 @@
                 assign fetch_priority = 'high'
               endif
             -%}
+            {%- capture slide_mobile_source -%}
+              {%- if block.settings.mobile_image != blank -%}
+                {%- assign mobile_height = block.settings.mobile_image.width | divided_by: block.settings.mobile_image.aspect_ratio | round -%}
+                <source
+                  media="(max-width: 749px)"
+                  srcset="{{ block.settings.mobile_image | image_url: width: 375 }} 375w, {{ block.settings.mobile_image | image_url: width: 550 }} 550w, {{ block.settings.mobile_image | image_url: width: 750 }} 750w, {{ block.settings.mobile_image | image_url: width: 1100 }} 1100w, {{ block.settings.mobile_image | image_url: width: 1500 }} 1500w"
+                  sizes="100vw"
+                  width="{{ block.settings.mobile_image.width }}"
+                  height="{{ mobile_height }}"
+                >
+              {%- endif -%}
+            {%- endcapture -%}
             {%- if forloop.first %}
-              {{
+              <picture>{{ slide_mobile_source }}{{
                 block.settings.image
                 | image_url: width: 3840
                 | image_tag: height: height, sizes: sizes, widths: widths, fetchpriority: fetch_priority
-              }}
+              }}</picture>
             {%- else -%}
-              {{
+              <picture>{{ slide_mobile_source }}{{
                 block.settings.image
                 | image_url: width: 3840
                 | image_tag: loading: 'lazy', height: height, sizes: sizes, widths: widths
-              }}
+              }}</picture>
             {%- endif -%}
           {%- else -%}
             {%- assign placeholder_slide = forloop.index | modulo: 2 -%}
@@ -394,6 +424,12 @@
           "type": "image_picker",
           "id": "image",
           "label": "t:sections.slideshow.blocks.slide.settings.image.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Mobile image",
+          "info": "Optional. Shown under 750px instead of the main image."
         },
         {
           "type": "range",

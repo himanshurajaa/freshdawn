@@ -1,0 +1,280 @@
+{{ 'oj-ig.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .oj-ig-wrapper {
+    --bg-color: {{ section.settings.bg_color }};
+    --eye-color: {{ section.settings.eye_color }};
+    --title-color: {{ section.settings.title_color }};
+    --accent-color: {{ section.settings.accent_color }};
+    --border-color: {{ section.settings.border_color }};
+    --grid-gap: {{ section.settings.grid_gap }}px;
+    --grid-max-width: {{ section.settings.grid_max_width }}px;
+
+    --eye-size-d: {{ section.settings.eye_size_desktop }}px;
+    --eye-size-m: {{ section.settings.eye_size_mobile }}px;
+    --title-size-d: {{ section.settings.title_size_desktop }}px;
+    --title-size-m: {{ section.settings.title_size_mobile }}px;
+    --cta-size-d: {{ section.settings.cta_size_desktop }}px;
+    --cta-size-m: {{ section.settings.cta_size_mobile }}px;
+
+    --padding-top-d: {{ section.settings.padding_top_desktop }}px;
+    --padding-bottom-d: {{ section.settings.padding_bottom_desktop }}px;
+    --padding-top-m: {{ section.settings.padding_top_mobile }}px;
+    --padding-bottom-m: {{ section.settings.padding_bottom_mobile }}px;
+  }
+{%- endstyle -%}
+
+<section class="oj-ig-wrapper">
+  
+  <div class="oj-ig-head">
+    {%- if section.settings.eye_text != blank -%}
+      <p class="oj-ig-eye">{{ section.settings.eye_text }}</p>
+    {%- endif -%}
+    
+    {%- if section.settings.heading != blank -%}
+      <h2 class="oj-ig-title">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+  </div>
+
+  <div class="oj-ig-container">
+    <div class="oj-ig-grid">
+      {%- for block in section.blocks -%}
+        <a href="{{ block.settings.link | default: section.settings.social_link | default: '#' }}" 
+           class="oj-ig-cell" 
+           style="--cell-bg: {{ block.settings.fallback_color }};" 
+           {{ block.shopify_attributes }}>
+          
+          {%- if block.settings.image != blank -%}
+            <img src="{{ block.settings.image | image_url: width: 400, height: 400, crop: 'center' }}" 
+                 alt="Instagram Post" 
+                 loading="lazy">
+          {%- else -%}
+            <!-- Fallback Instagram Icon -->
+            <svg class="oj-ig-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+              <rect x="4" y="4" width="16" height="16" rx="4" />
+              <circle cx="12" cy="12" r="3" />
+              <line x1="16.5" y1="7.5" x2="16.5" y2="7.501" />
+            </svg>
+          {%- endif -%}
+
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  {%- if section.settings.btn_label != blank -%}
+    <div class="oj-ig-follow">
+      <a href="{{ section.settings.social_link | default: '#' }}" class="oj-ig-follow-link" target="_blank" rel="noopener">
+        {{ section.settings.btn_label }} 
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-arrow-up-right" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+          <path d="M17 7l-10 10" />
+          <path d="M8 7l9 0l0 9" />
+        </svg>
+      </a>
+    </div>
+  {%- endif -%}
+
+</section>
+
+{% schema %}
+{
+  "name": "OJ - Instagram Grid",
+  "tag": "section",
+  "max_blocks": 15,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Text Content"
+    },
+    {
+      "type": "text",
+      "id": "eye_text",
+      "label": "Pre-heading (Eyebrow)",
+      "default": "@october.jaipur"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Main Heading",
+      "default": "Worn & <em>Shared</em>"
+    },
+    {
+      "type": "header",
+      "content": "Call to Action"
+    },
+    {
+      "type": "text",
+      "id": "btn_label",
+      "label": "Link Text",
+      "default": "Follow the Studio"
+    },
+    {
+      "type": "url",
+      "id": "social_link",
+      "label": "Instagram Profile Link"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "transparent"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#1c1412"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color (Italics & Link)",
+      "default": "#68342b"
+    },
+    {
+      "type": "color",
+      "id": "eye_color",
+      "label": "Pre-heading Color",
+      "default": "#9a8680"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Link Underline Color",
+      "default": "#e8d5d1"
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "min": 0, "max": 20, "step": 1, "unit": "px",
+      "label": "Grid Gap", "default": 2
+    },
+    {
+      "type": "range",
+      "id": "grid_max_width",
+      "min": 300, "max": 1200, "step": 20, "unit": "px",
+      "label": "Grid Max Width (Desktop)", "default": 600
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "eye_size_desktop",
+      "min": 8, "max": 16, "step": 0.5, "unit": "px",
+      "label": "Pre-heading Size (D)", "default": 8.5
+    },
+    {
+      "type": "range",
+      "id": "title_size_desktop",
+      "min": 20, "max": 50, "step": 1, "unit": "px",
+      "label": "Title Size (D)", "default": 28
+    },
+    {
+      "type": "range",
+      "id": "cta_size_desktop",
+      "min": 8, "max": 16, "step": 0.5, "unit": "px",
+      "label": "Link Size (D)", "default": 9.5
+    },
+    {
+      "type": "range",
+      "id": "eye_size_mobile",
+      "min": 8, "max": 16, "step": 0.5, "unit": "px",
+      "label": "Pre-heading Size (M)", "default": 8.5
+    },
+    {
+      "type": "range",
+      "id": "title_size_mobile",
+      "min": 20, "max": 40, "step": 1, "unit": "px",
+      "label": "Title Size (M)", "default": 28
+    },
+    {
+      "type": "range",
+      "id": "cta_size_mobile",
+      "min": 8, "max": 16, "step": 0.5, "unit": "px",
+      "label": "Link Size (M)", "default": 9.5
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0, "max": 100, "step": 2, "unit": "px",
+      "label": "Padding Top (D)", "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0, "max": 100, "step": 2, "unit": "px",
+      "label": "Padding Bottom (D)", "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0, "max": 100, "step": 2, "unit": "px",
+      "label": "Padding Top (M)", "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0, "max": 100, "step": 2, "unit": "px",
+      "label": "Padding Bottom (M)", "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ig_image",
+      "name": "Instagram Post",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Post Image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Post Link",
+          "info": "Leave blank to use the section's main profile link."
+        },
+        {
+          "type": "color",
+          "id": "fallback_color",
+          "label": "Fallback Color",
+          "default": "#ead8d3",
+          "info": "Shows if no image is uploaded."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "OJ - Instagram Grid",
+      "blocks": [
+        { "type": "ig_image", "settings": { "fallback_color": "#ead8d3" } },
+        { "type": "ig_image", "settings": { "fallback_color": "#dde3df" } },
+        { "type": "ig_image", "settings": { "fallback_color": "#e5dfd7" } },
+        { "type": "ig_image", "settings": { "fallback_color": "#dcdfe8" } },
+        { "type": "ig_image", "settings": { "fallback_color": "#e8d5d1" } },
+        { "type": "ig_image", "settings": { "fallback_color": "#d9cec4" } },
+        { "type": "ig_image", "settings": { "fallback_color": "#d6c2bc" } },
+        { "type": "ig_image", "settings": { "fallback_color": "#e0dbd5" } },
+        { "type": "ig_image", "settings": { "fallback_color": "#cfd6cf" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

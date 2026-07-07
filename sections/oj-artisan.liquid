@@ -1,0 +1,359 @@
+{{ 'oj-artisan.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .oj-artisan-wrapper {
+    --bg-color: {{ section.settings.bg_color }};
+    --text-color: {{ section.settings.text_color }};
+    --accent-color: {{ section.settings.accent_color }};
+    --muted-color: {{ section.settings.muted_color }};
+    --quote-color: {{ section.settings.quote_color }};
+    --tex-opacity: {{ section.settings.tex_opacity | divided_by: 100.0 }};
+    
+    --eye-size-d: {{ section.settings.eye_size_desktop }}px;
+    --eye-size-m: {{ section.settings.eye_size_mobile }}px;
+    --title-size-d: {{ section.settings.title_size_desktop }}px;
+    --title-size-m: {{ section.settings.title_size_mobile }}px;
+    
+    --name-size-d: {{ section.settings.name_size_desktop }}px;
+    --name-size-m: {{ section.settings.name_size_mobile }}px;
+    --craft-size-d: {{ section.settings.craft_size_desktop }}px;
+    --craft-size-m: {{ section.settings.craft_size_mobile }}px;
+    --years-size-d: {{ section.settings.years_size_desktop }}px;
+    --years-size-m: {{ section.settings.years_size_mobile }}px;
+    
+    --quote-size-d: {{ section.settings.quote_size_desktop }}px;
+    --quote-size-m: {{ section.settings.quote_size_mobile }}px;
+    --btn-size-d: {{ section.settings.btn_size_desktop }}px;
+    --btn-size-m: {{ section.settings.btn_size_mobile }}px;
+
+    --padding-top-d: {{ section.settings.padding_top_desktop }}px;
+    --padding-bottom-d: {{ section.settings.padding_bottom_desktop }}px;
+    --padding-top-m: {{ section.settings.padding_top_mobile }}px;
+    --padding-bottom-m: {{ section.settings.padding_bottom_mobile }}px;
+  }
+{%- endstyle -%}
+
+<section class="oj-artisan-wrapper">
+  
+  <!-- Texture Background -->
+  <div class="oj-artisan-tex" aria-hidden="true"></div>
+  
+  <div class="oj-artisan-inner">
+    {%- if section.settings.eye_text != blank -%}
+      <p class="oj-artisan-eye">{{ section.settings.eye_text }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="oj-artisan-title">{{ section.settings.heading | newline_to_br }}</h2>
+    {%- endif -%}
+
+    <!-- Photo Container -->
+    <div class="oj-artisan-photo {% if section.settings.image == blank %}no-image{% endif %}">
+      
+      {%- if section.settings.image != blank -%}
+        <img src="{{ section.settings.image | image_url: width: 1000 }}" 
+             alt="{{ section.settings.artisan_name | escape }}" 
+             class="oj-artisan-img"
+             loading="lazy">
+      {%- endif -%}
+
+      <!-- Frame Layer -->
+      <div class="oj-artisan-photo-frame-layer">
+        <div class="oj-artisan-photo-frame"></div>
+      </div>
+
+      <!-- Center Glyph (Watermark/Icon) -->
+      {%- if section.settings.glyph != blank -%}
+        <span class="oj-artisan-photo-glyph">{{ section.settings.glyph }}</span>
+      {%- endif -%}
+    </div>
+
+    <!-- Meta Information -->
+    <div class="oj-artisan-meta">
+      <div>
+        {%- if section.settings.artisan_name != blank -%}
+          <p class="oj-artisan-name">{{ section.settings.artisan_name }}</p>
+        {%- endif -%}
+        
+        {%- if section.settings.artisan_craft != blank -%}
+          <p class="oj-artisan-craft">{{ section.settings.artisan_craft }}</p>
+        {%- endif -%}
+      </div>
+      
+      {%- if section.settings.artisan_years != blank -%}
+        <p class="oj-artisan-years">{{ section.settings.artisan_years | newline_to_br }}</p>
+      {%- endif -%}
+    </div>
+
+    <!-- Quote -->
+    {%- if section.settings.quote != blank -%}
+      <p class="oj-artisan-quote">"{{ section.settings.quote }}"</p>
+    {%- endif -%}
+
+    <!-- Button -->
+    {%- if section.settings.btn_label != blank -%}
+      <a href="{{ section.settings.btn_link | default: '#' }}" class="oj-btn-ghost">
+        {{ section.settings.btn_label }} 
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-arrow-right" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+          <path d="M5 12l14 0" />
+          <path d="M13 18l6 -6" />
+          <path d="M13 6l6 6" />
+        </svg>
+      </a>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "OJ - Artisan Spotlight",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header Text"
+    },
+    {
+      "type": "text",
+      "id": "eye_text",
+      "label": "Pre-heading (Eyebrow)",
+      "default": "From the Studio"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Main Heading",
+      "default": "The Hands\n<em>Behind October</em>",
+      "info": "Use <em> tags to italicize and highlight text."
+    },
+    {
+      "type": "header",
+      "content": "Artisan Media"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Artisan Photo",
+      "info": "Upload an image. The section height scales automatically."
+    },
+    {
+      "type": "text",
+      "id": "glyph",
+      "label": "Watermark/Icon Overlay",
+      "default": "✂",
+      "info": "Decorative symbol layered over the image. Use emoji or text."
+    },
+    {
+      "type": "header",
+      "content": "Artisan Information"
+    },
+    {
+      "type": "text",
+      "id": "artisan_name",
+      "label": "Artisan Name",
+      "default": "Ramesh Ji"
+    },
+    {
+      "type": "text",
+      "id": "artisan_craft",
+      "label": "Craft/Title",
+      "default": "Master Tailor · Pattern"
+    },
+    {
+      "type": "textarea",
+      "id": "artisan_years",
+      "label": "Years Experience",
+      "default": "18 yrs\nof craft"
+    },
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "Quote",
+      "default": "Every garment that leaves this table carries a piece of my hand in it. That is the promise."
+    },
+    {
+      "type": "header",
+      "content": "Call to Action"
+    },
+    {
+      "type": "text",
+      "id": "btn_label",
+      "label": "Button Label",
+      "default": "Meet Our Artisans"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#68342b"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Main Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color (Italics & Highlights)",
+      "default": "#e8d5d1"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Muted Text Color",
+      "default": "rgba(255,255,255,0.5)"
+    },
+    {
+      "type": "color",
+      "id": "quote_color",
+      "label": "Quote Text Color",
+      "default": "rgba(255,255,255,0.75)"
+    },
+    {
+      "type": "range",
+      "id": "tex_opacity",
+      "min": 0, "max": 100, "step": 1, "unit": "%",
+      "label": "Texture Overlay Opacity",
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "Typography - Desktop"
+    },
+    {
+      "type": "range",
+      "id": "eye_size_desktop",
+      "min": 8, "max": 16, "step": 0.5, "unit": "px",
+      "label": "Pre-heading Size", "default": 8.5
+    },
+    {
+      "type": "range",
+      "id": "title_size_desktop",
+      "min": 24, "max": 60, "step": 1, "unit": "px",
+      "label": "Title Size", "default": 34
+    },
+    {
+      "type": "range",
+      "id": "name_size_desktop",
+      "min": 14, "max": 40, "step": 1, "unit": "px",
+      "label": "Name Size", "default": 21
+    },
+    {
+      "type": "range",
+      "id": "craft_size_desktop",
+      "min": 8, "max": 16, "step": 0.5, "unit": "px",
+      "label": "Craft Size", "default": 8.5
+    },
+    {
+      "type": "range",
+      "id": "years_size_desktop",
+      "min": 8, "max": 16, "step": 0.5, "unit": "px",
+      "label": "Years Size", "default": 8.5
+    },
+    {
+      "type": "range",
+      "id": "quote_size_desktop",
+      "min": 12, "max": 30, "step": 1, "unit": "px",
+      "label": "Quote Size", "default": 17
+    },
+    {
+      "type": "range",
+      "id": "btn_size_desktop",
+      "min": 8, "max": 16, "step": 0.5, "unit": "px",
+      "label": "Button Text Size", "default": 9.5
+    },
+    {
+      "type": "header",
+      "content": "Typography - Mobile"
+    },
+    {
+      "type": "range",
+      "id": "eye_size_mobile",
+      "min": 8, "max": 16, "step": 0.5, "unit": "px",
+      "label": "Pre-heading Size", "default": 8.5
+    },
+    {
+      "type": "range",
+      "id": "title_size_mobile",
+      "min": 24, "max": 50, "step": 1, "unit": "px",
+      "label": "Title Size", "default": 34
+    },
+    {
+      "type": "range",
+      "id": "name_size_mobile",
+      "min": 14, "max": 30, "step": 1, "unit": "px",
+      "label": "Name Size", "default": 21
+    },
+    {
+      "type": "range",
+      "id": "craft_size_mobile",
+      "min": 8, "max": 16, "step": 0.5, "unit": "px",
+      "label": "Craft Size", "default": 8.5
+    },
+    {
+      "type": "range",
+      "id": "years_size_mobile",
+      "min": 8, "max": 16, "step": 0.5, "unit": "px",
+      "label": "Years Size", "default": 8.5
+    },
+    {
+      "type": "range",
+      "id": "quote_size_mobile",
+      "min": 12, "max": 24, "step": 1, "unit": "px",
+      "label": "Quote Size", "default": 17
+    },
+    {
+      "type": "range",
+      "id": "btn_size_mobile",
+      "min": 8, "max": 16, "step": 0.5, "unit": "px",
+      "label": "Button Text Size", "default": 9.5
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0, "max": 100, "step": 2, "unit": "px",
+      "label": "Padding Top (Desktop)", "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0, "max": 100, "step": 2, "unit": "px",
+      "label": "Padding Bottom (Desktop)", "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0, "max": 100, "step": 2, "unit": "px",
+      "label": "Padding Top (Mobile)", "default": 44
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0, "max": 100, "step": 2, "unit": "px",
+      "label": "Padding Bottom (Mobile)", "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "OJ - Artisan Spotlight"
+    }
+  ]
+}
+{% endschema %}
